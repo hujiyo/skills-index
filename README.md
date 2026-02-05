@@ -1,11 +1,23 @@
 # Skills Index
 
-一个极简、可机器解析的技能仓库索引格式。最初由 Paw 项目使用，如今独立成库，方便任何 AI/自动化项目引用统一的技能清单索引。
+一个实时可用的技能索引仓库，收录 Claude 生态及社区技能，方便任意项目直接复用或查询。当前索引包含：
 
-## 特点
+- **官方与社区精选**：来自 anthropics/skills 以及 hujiyo/vibe-coding 等社区技能库。
+- **Awesome 自动导入**：整合 ComposioHQ/awesome-claude-skills README，保持分类一致、描述完整。
+- **机器可读格式**：全部条目遵循统一的 `skills-index.md` 规范，可脚本化消费。
 
-- **格式稳定**：仅用纯文本标记（`>start` `>end` `~分类`），无需 JSON/YAML 解析器。
-- **结构清晰**：按分类分组列出 `owner/repo[/path]`，适合构建 Skill Store、插件市场等资源目录。
+> 👉 你的软件直接读取根目录下的 [`skills-index.md`](./skills-index.md)，配合查询机制即可快速获取最新的技能仓库列表。
+
+## 如何消费索引
+
+1. **拉取仓库或通过 Raw URL 获取**  
+   ```bash
+   curl -L https://raw.githubusercontent.com/hujiyo/skills-index/main/skills-index.md
+   ```
+2. **在工具/代理中引用**  
+   使用 `scripts/skills_index.py` 提供的 `SkillsIndexClient`，可直接 `connect()` 并调用 `list_entries()`、`search_entries()` 等 API。
+3. **批量同步 Awesome 列表**  
+   运行 `python scripts/import_awesome.py > awesome_import.txt`，即可得到符合本仓库格式的分类/条目，便于人工审核后合并。
 
 ## 规范
 
@@ -19,7 +31,8 @@ your-skills-index-repo/
 └─ ...
 ```
 
-### skills-index.md文件规范
+### skills-index.md 规范（供需要复刻的仓库参考）
+
 ```
 >start
 # 注释（解析器忽略）
@@ -32,41 +45,28 @@ owner/repo/subdir[简介]
 >end
 ```
 
-- `>start` / `>end`：索引开始与结束，二者必须成对出现，构成skills-index.md的索引区，一个skills-index.md文件中只能有一对。
-- `~分类名称`：声明当前分类，直到下一次 `~` 或 `>end`；若未声明，则默认类别为“索引条目”。
+- `>start` / `>end`：索引区的起止标记，一个文件仅允许一对。
+- `~分类名称`：声明当前分类，直到下一次 `~` 或 `>end`。
 - `owner/repo[/subdir]`：GitHub 仓库或仓库内子路径，路径分隔符固定为 `/`。
-- `[简介]`（可选）：紧跟在仓库条目后、使用方括号包裹的一句话描述，未提供时可省略整个方括号。
-- `#`：行首注释，可用于说明用途、来源或禁用某条目。
+- `[简介]`（可选）：一句话描述，紧跟在仓库条目后。
+- `#` 行、空行：解析器会自动忽略。
 
-参考示例：[`skills-index.md`](./skills-index.md)
+## 工具脚本一览
 
-## 如何使用
+- `scripts/skills_index.py`：轻量解析器，提供 `connect` / `list_categories` / `search_entries` 等 API。
+- `scripts/import_awesome.py`：抓取 ComposioHQ/awesome-claude-skills README，生成合规条目（自动过滤非 `owner/repo` 链接）。
+- `scripts/doc.md`：脚本快速上手指南。
 
-1. **直接引用**  
-   在项目中拉取本仓库，读取 `skills-index.md`，按上述语法解析即可获得仓库列表。
-2. **作为远程索引**  
-   任何支持 HTTP/GitHub Raw 的客户端，都可以通过 API（如 `https://github.com/<Anyone>/<anyname>/contents/skills-index.md`）拉取最新清单。
-3. **嵌入自定义工具**  
-   Paw 已实现参考 python 后端 `scripts/skills_index.py`，可用作集成示例。
-
-如果想把 ComposioHQ/awesome-claude-skills 的 Awesome 列表批量导入到 `skills-index.md`，可以运行：
-
-```bash
-python scripts/import_awesome.py > awesome_import.txt
-```
-
-脚本会输出符合本仓库格式的分类/条目，手动拷贝即可。
-
-欢迎提交脚本/工具，展示如何在不同语言中解析该格式。
+欢迎提交更多脚本/工具，展示如何在不同语言里消费索引。
 
 ## 贡献指南
 
 1. Fork 仓库并创建分支：`git checkout -b feature/my-index`
-2. 编辑 `skills-index.md`（请保持排序和分类一致）
-3. 提交 PR 时附带变更说明：
+2. 编辑 `skills-index.md`（请保持分类/排序的一致性）
+3. 提交 PR 时附带说明：
    - 新增的技能仓库描述
    - 所属分类及推荐理由
-4. 如需讨论格式扩展或 tooling，欢迎在 Issues 中发起提案。
+4. 如需讨论格式扩展或 tooling，欢迎在 Issues 中交流。
 
 ## 许可证
 
@@ -74,4 +74,4 @@ python scripts/import_awesome.py > awesome_import.txt
 
 ---
 
-想让你的技能生态也讲同一种“索引语言”？欢迎加入，共建更开放的 skills-index.md！
+让你的技能生态也讲同一种“索引语言”？欢迎加入，共建更开放的 skills-index！
