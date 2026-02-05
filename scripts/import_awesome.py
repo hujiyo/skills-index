@@ -14,7 +14,7 @@ BULLET_RE = re.compile(r"^- \[([^\]]+)\]\(([^)]+)\) - (.+)$")
 def normalize_repo_path(link: str) -> str | None:
     """Convert a README link into owner/repo[/path] form.
 
-    Returns ``None`` when the target无法表示为标准 owner/repo 格式，方便调用方过滤。
+    Returns ``None`` when the target error
     """
 
     link = link.strip()
@@ -93,7 +93,7 @@ def fetch_entries() -> OrderedDict[str, list[str]]:
 
 def main() -> None:
     categories = fetch_entries()
-    print("# awesome-claude-skills 自动导入")
+    print("# awesome-claude-skills import")
     for category, lines in categories.items():
         print(f"~{category}")
         for line in lines:

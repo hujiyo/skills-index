@@ -1,4 +1,18 @@
-# Paw Skills Index
+# Paw Skills Index (English)
+
+This is an example file of skills-index.md and also serves as the skill repository index file for the hujiyo/Paw project, collecting skill repositories from mainstream GitHub repositories. One skill repository address per line.
+
+## Format Specification
+- Start marker: `>start`
+- End marker: `>end`
+- Category marker: `~CategoryName`, all repository entries under this category will inherit this classification
+- Repository entry: `username/repo-name` or `username/repo-name/custom-path`
+- Optional description: `[One sentence description]` immediately following the repository entry
+- Lines starting with `#` are comments and will be ignored by the parser
+- Empty lines are also valid and will be ignored by the parser
+
+
+# Paw Skills Index (CN)
 
 这是skills-index.md的一个示例文件，同时也是 hujiyo/Paw 项目在 GitHub 主流仓库中收录的技能仓库索引文件。每行一个技能仓库地址。
 

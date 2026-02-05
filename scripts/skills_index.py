@@ -166,7 +166,7 @@ class SkillsIndexClient:
     def _parse_index(self, text: str) -> List[SkillsIndexEntry]:
         entries: List[SkillsIndexEntry] = []
         in_index = False
-        current_category = "索引条目"
+        current_category = "index list"
 
         line_pattern = re.compile(r"^(?P<repo>[^\[]+?)(?:\[(?P<desc>.*)\])?$")
 
@@ -181,7 +181,7 @@ class SkillsIndexClient:
             lowered = line.lower()
             if lowered == ">start":
                 in_index = True
-                current_category = "索引条目"
+                current_category = "index list"
                 continue
             if lowered == ">end":
                 break
@@ -189,7 +189,7 @@ class SkillsIndexClient:
                 continue
 
             if line.startswith("~"):
-                current_category = line[1:].strip() or "未分类"
+                current_category = line[1:].strip() or "not categorized"
                 continue
 
             if "/" not in line:
