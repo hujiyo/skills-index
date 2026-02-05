@@ -47,7 +47,15 @@ owner/repo/subdir[简介]
 2. **作为远程索引**  
    任何支持 HTTP/GitHub Raw 的客户端，都可以通过 API（如 `https://github.com/<Anyone>/<anyname>/contents/skills-index.md`）拉取最新清单。
 3. **嵌入自定义工具**  
-   Paw 已实现参考python后端scripts/skills_index.py，可用作集成示例。
+   Paw 已实现参考 python 后端 `scripts/skills_index.py`，可用作集成示例。
+
+如果想把 ComposioHQ/awesome-claude-skills 的 Awesome 列表批量导入到 `skills-index.md`，可以运行：
+
+```bash
+python scripts/import_awesome.py > awesome_import.txt
+```
+
+脚本会输出符合本仓库格式的分类/条目，手动拷贝即可。
 
 欢迎提交脚本/工具，展示如何在不同语言中解析该格式。
 
