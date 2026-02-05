@@ -70,7 +70,7 @@ owner/repo/subdir[简介]
 
 ## 许可证
 
-本项目采用 Apache License 2.0 发布。引用或复刻时保留原始版权声明即可。
+本仓库以 Apache License 2.0 发布，仅当你 Fork / 克隆 / 修改本仓库或其脚本时需遵守该许可条款；直接请求和使用公开的 skills-index.md 数据无需任何授权。
 
 ---
 
