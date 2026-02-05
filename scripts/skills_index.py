@@ -156,7 +156,7 @@ class SkillsIndexClient:
         # GitHub shorthand "owner/repo"
         if "/" in target:
             owner_repo = target.strip().strip("/")
-            raw_url = f"https://raw.githubusercontent.com/{owner_repo}/main/skills-index.md"
+            raw_url = f"https://raw.githubusercontent.com/{owner_repo}/HEAD/skills-index.md"
             return self._load_source(raw_url)
 
         raise ValueError(
