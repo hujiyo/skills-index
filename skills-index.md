@@ -78,6 +78,7 @@ anthropics/knowledge-work-plugins/data/skills/statistical-analysis[Perform stati
 coffeefuelbump/csv-data-summarizer-claude-skill[Automatically analyzes CSV files and generates comprehensive insights with visualizations without requiring user prompts. | 自动分析 CSV 文件并生成全面的可视化洞察，无需用户提示]
 sanjay3290/ai-skills/skills/deep-research[Execute autonomous multi-step research using Gemini Deep Research Agent for market analysis, competitive landscaping, and literature reviews. | 使用 Gemini Deep Research 代理执行自主多步研究，进行市场分析、竞争格局研究和文献综述]
 sanjay3290/ai-skills/skills/postgres[Execute safe read-only SQL queries against PostgreSQL databases with multi-connection support and defense-in-depth security. | 对 PostgreSQL 数据库执行安全的只读 SQL 查询，支持多连接和纵深防御安全]
+Xquik-dev/x-twitter-scraper/skills/x-twitter-scraper[Access X/Twitter search, profiles, follower exports, media downloads, monitors, webhooks, and MCP workflows through Xquik. | 通过 Xquik 访问 X/Twitter 搜索、资料、粉丝导出、媒体下载、监控、Webhook 和 MCP 工作流]
 obra/superpowers/skills/root-cause-tracing[Use when errors occur deep in execution and you need to trace back to find the original trigger. | 当执行过程中出现深层错误需要追溯以找到原始触发器时使用]
 
 ~Sales & Customer Support
