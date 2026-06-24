@@ -102,6 +102,7 @@ emaynard/claude-family-history-research-skill[Provides assistance with planning 
 ComposioHQ/awesome-claude-skills/meeting-insights-analyzer[Analyzes meeting transcripts to uncover behavioral patterns including conflict avoidance, speaking ratios, filler words, and leadership style. | 分析会议记录以发现行为模式，包括冲突回避、发言比例、填充词和领导风格]
 PleasePrompto/notebooklm-skill[Lets Claude Code chat directly with NotebookLM for source-grounded answers based exclusively on uploaded documents. | 让 Claude Code 直接与 NotebookLM 对话，获取基于上传文档的答案]
 ComposioHQ/awesome-claude-skills/twitter-algorithm-optimizer[Analyze and optimize tweets for maximum reach using Twitter's open-source algorithm insights. Rewrite and edit tweets to improve engagement and visibility. | 使用 Twitter 开源算法洞察分析和优化推文以获得最大覆盖范围。重写和编辑推文以提高参与度和可见性]
+Xquik-dev/hermes-tweet/skills/hermes-tweet[Hermes Agent X/Twitter workflow skill for read-first social listening, account context, monitoring, and approval-gated actions through Xquik. | Hermes Agent X/Twitter 工作流技能，通过 Xquik 支持读优先社交监听、账户上下文、监控和审批门控动作]
 
 ~Creative & Media
 ComposioHQ/awesome-claude-skills/canvas-design[Creates beautiful visual art in PNG and PDF documents using design philosophy and aesthetic principles for posters, designs, and static pieces. | 使用设计哲学和美学原则在 PNG 和 PDF 文档中创建精美的视觉艺术，包括海报、设计和静态作品]
